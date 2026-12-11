@@ -4,10 +4,12 @@ import { join } from "node:path";
 const CALL =
   "BTC/USD closes above $98,500 at $99,240 on Dec 12, 2026 as +$420M daily spot ETF net inflows clear $98.5k resistance and squeeze CME shorts.";
 
+/** Validate single-line UTF-8 entry bounds and write /output/entry.txt. */
 function main(): void {
   const trimmed = CALL.trim();
-  if (trimmed.length < 1 || trimmed.length > 160) {
-    throw new Error(`Entry length ${trimmed.length} is outside 1..160 characters`);
+  const charCount = [...trimmed].length;
+  if (charCount < 1 || charCount > 160) {
+    throw new Error(`Entry length ${charCount} is outside 1..160 characters`);
   }
   if (/[\r\n]/.test(trimmed)) {
     throw new Error("Entry must be a single line");
